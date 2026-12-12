@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Generator Modul Ajar - SDN 02 Bumirejo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f5f9;
+        }
+        /* Styling khusus dokumen pratinjau modul ajar */
+        .modul-document {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+            color: #111827;
+        }
+        .modul-document table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+        }
+        .modul-document th, .modul-document td {
+            border: 1px solid #374151;
+            padding: 7px 10px;
+            vertical-align: top;
+        }
+        .modul-document th {
+            background-color: #eef2ff;
+            font-weight: bold;
+            text-align: left;
+        }
+        .modul-document h2 {
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #e0e7ff;
+            padding: 6px 10px;
+            border-left: 4px solid #4338ca;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .modul-document h3 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+        .modul-document ul, .modul-document ol {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        .modul-document li {
+            margin-bottom: 3px;
+        }
+        /* Print styles agar hasil cetak rapi seperti dokumen resmi */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
+                    <i class="fa-solid fa-book-open text-xl text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Sistem Generator Modul Ajar</h1>
+                        <span class="hidden sm:inline-block bg-amber-400 text-indigo-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Khusus SD</span>
+                    </div>
+                    <p class="text-xs text-indigo-100 mt-0.5">SDN 02 Bumirejo &bull; Penyusunan Perangkat Pembelajaran Kurikulum Merdeka</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="header-tahun-ajaran" class="bg-indigo-800/70 border border-indigo-400/30 text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-inner">
+                    Tahun Ajaran: 2026/2027
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Main Content Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- KOLOM KIRI: Formulir Isian Data Pembelajaran -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden no-print">
+                <!-- Card Header -->
+                <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+                        <h2 class="font-bold text-slate-800 text-base">Formulir Isian Data Pembelajaran</h2>
+                    </div>
+                    <button type="button" onclick="resetFormToDefault()" title="Reset Form ke Default SDN 02 Bumirejo" class="text-xs text-slate-500 hover:text-indigo-600 font-medium flex items-center gap-1 transition">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-5">
+
+                    <!-- SECTION 1: INFORMASI DASAR -->
+                    <div class="space-y-3">
+                        <div class="bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-2 rounded-lg uppercase tracking-wider">
+                            1. INFORMASI DASAR
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sekolah</label>
+                            <input type="text" id="nama-sekolah" value="SDN 02 Bumirejo" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2.5 font-medium text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+                                <input type="text" id="nama-kepsek" placeholder="Nama Kepsek beserta gelar" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+                                <input type="text" id="nip-kepsek" placeholder="NIP Kepala Sekolah" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Guru (Penyusun)</label>
+                                <input type="text" id="nama-guru" placeholder="Nama Guru beserta gelar" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">NIP Guru</label>
+                                <input type="text" id="nip-guru" placeholder="NIP Guru / PPPK" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tempat, Tanggal Pembuatan</label>
+                                <input type="text" id="tempat-tanggal" value="Bumirejo, 14 Juli 2026" placeholder="Contoh: Bumirejo, 14 Juli 2026" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tahun Ajaran</label>
+                                <input type="text" id="tahun-ajaran" value="2026/2027" oninput="updateHeaderYear(this.value)" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Semester</label>
+                            <select id="semester" onchange="syncKelasSemester()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Ganjil">Ganjil (Semester 1)</option>
+                                <option value="Genap">Genap (Semester 2)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: INFORMASI AKADEMIK (KHUSUS SD) -->
+                    <div class="space-y-3">
+                        <div class="bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-2 rounded-lg uppercase tracking-wider">
+                            2. INFORMASI AKADEMIK (TINGKAT SD)
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kurikulum</label>
+                            <select id="kurikulum" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Kurikulum Merdeka">Kurikulum Merdeka (Permendikbudristek No. 12 Tahun 2024)</option>
+                                <option value="Kurikulum Merdeka (Pendekatan Deep Learning)">Kurikulum Merdeka (Pendekatan Deep Learning / Pembelajaran Mendalam)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenjang</label>
+                                <select id="jenjang" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-slate-100 font-semibold text-indigo-900 focus:outline-none">
+                                    <option value="SD (Sekolah Dasar)">SD (Sekolah Dasar)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Fase (Khusus SD)</label>
+                                <select id="fase" onchange="updateKelasOptions()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Fase A (Kelas 1 & 2 SD)">Fase A (Kelas 1 & 2 SD)</option>
+                                    <option value="Fase B (Kelas 3 & 4 SD)" selected>Fase B (Kelas 3 & 4 SD)</option>
+                                    <option value="Fase C (Kelas 5 & 6 SD)">Fase C (Kelas 5 & 6 SD)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Mata Pelajaran SD</label>
+                                <select id="mapel-select" onchange="toggleCustomMapel()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Ilmu Pengetahuan Alam dan Sosial (IPAS)">IPAS (Ilmu Pengetahuan Alam & Sosial)</option>
+                                    <option value="Matematika">Matematika</option>
+                                    <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                                    <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                                    <option value="Pendidikan Agama Islam dan Budi Pekerti">Pendidikan Agama Islam & BP</option>
+                                    <option value="PJOK (Pendidikan Jasmani, Olahraga & Kesehatan)">PJOK</option>
+                                    <option value="Seni Rupa">Seni Rupa</option>
+                                    <option value="Seni Musik">Seni Musik</option>
+                                    <option value="Bahasa Inggris">Bahasa Inggris</option>
+                                    <option value="Bahasa Jawa (Muatan Lokal)">Bahasa Jawa (Muatan Lokal)</option>
+                                    <option value="Koding dan Kecerdasan Artifisial (KKA)">Koding & Kecerdasan Artifisial (KKA)</option>
+                                    <option value="Lainnya">-- Ketik Mata Pelajaran Lain --</option>
+                                </select>
+                                <input type="text" id="mapel-custom" placeholder="Tulis nama mapel SD..." class="hidden mt-2 w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kelas / Semester</label>
+                                <select id="kelas-select" onchange="syncKelasSemester()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <!-- Diisi otomatis via JS berdasarkan Fase -->
+                                </select>
+                                <input type="hidden" id="kelas-semester" value="Kelas 4 / Ganjil">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: DETAIL PEMBELAJARAN -->
+                    <div class="space-y-3">
+                        <div class="bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-2 rounded-lg uppercase tracking-wider">
+                            3. DETAIL PEMBELAJARAN
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Materi Pokok / Judul Modul <span class="text-rose-500">*</span></label>
+                            <input type="text" id="materi-pokok" placeholder="Contoh: Tumbuhan Sumber Kehidupan di Bumi / Pecahan Senilai" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Peserta Didik</label>
+                            <select id="target-siswa" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Peserta Didik Reguler (Tipikal)">Peserta Didik Reguler (Tipikal / Umum)</option>
+                                <option value="Peserta Didik dengan Kesulitan Belajar">Peserta Didik dengan Kesulitan Belajar</option>
+                                <option value="Peserta Didik dengan Pencapaian Tinggi">Peserta Didik dengan Pencapaian Tinggi</option>
+                                <option value="Peserta Didik Reguler & Inklusi (Berdiferensiasi)">Peserta Didik Reguler & Inklusi (Pembelajaran Berdiferensiasi)</option>
+                            </select>
+                        </div>
+
+                        <!-- Capaian Pembelajaran (CP) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-slate-700">Capaian Pembelajaran (CP)</label>
+                                <button type="button" id="btn-gen-cp" onclick="autoGenerateField('cp')" class="text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i> Generate Otomatis
+                                </button>
+                            </div>
+                            <textarea id="cp-text" rows="3" placeholder="Masukkan atau klik Generate Otomatis untuk menyusun CP sesuai Fase SD..." class="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Tujuan Pembelajaran (TP) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-slate-700">Tujuan Pembelajaran (TP)</label>
+                                <button type="button" id="btn-gen-tp" onclick="autoGenerateField('tp')" class="text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i> Generate Otomatis
+                                </button>
+                            </div>
+                            <textarea id="tp-text" rows="3" placeholder="Masukkan atau klik Generate Otomatis untuk merumuskan Tujuan Pembelajaran (ABCD)..." class="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Pertemuan</label>
+                                <input type="number" id="jumlah-pertemuan" value="2" min="1" max="10" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alokasi Waktu (Menit/JP)</label>
+                                <input type="text" id="alokasi-waktu" value="2 x 35 Menit (1 Pertemuan)" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Model Pembelajaran</label>
+                            <select id="model-pembelajaran" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Problem-Based Learning (PBL)">Problem-Based Learning (PBL)</option>
+                                <option value="Project-Based Learning (PjBL)">Project-Based Learning (PjBL)</option>
+                                <option value="Discovery Learning">Discovery Learning</option>
+                                <option value="Inquiry Learning">Inquiry Learning</option>
+                                <option value="Cooperative Learning (Kooperatif)">Cooperative Learning (Pembelajaran Kooperatif)</option>
+                                <option value="Contextual Teaching and Learning (CTL)">Contextual Teaching and Learning (CTL)</option>
+                                <option value="Pembelajaran Berdiferensiasi & Deep Learning">Pembelajaran Berdiferensiasi & Deep Learning</option>
+                            </select>
+                        </div>
+
+                        <!-- Metode Pembelajaran -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-semibold text-slate-700">Metode Pembelajaran</label>
+                                <button type="button" id="btn-gen-metode" onclick="autoGenerateField('metode')" class="text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i> Generate Otomatis
+                                </button>
+                            </div>
+                            <textarea id="metode-text" rows="2" placeholder="Contoh: Ceramah interaktif, tanya jawab, diskusi kelompok, demonstrasi, penugasan..." class="w-full text-xs border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: DIMENSI PROFIL LULUSAN (DPL) -->
+                    <div class="space-y-2.5">
+                        <div class="bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-2 rounded-lg uppercase tracking-wider">
+                            4. DIMENSI PROFIL LULUSAN (DPL)
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Keimanan & Ketakwaan YME" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Keimanan & Ketakwaan YME</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Kewargaan" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Kewargaan</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Penalaran Kritis" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Penalaran Kritis</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Kreativitas" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Kreativitas</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Kolaborasi" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Kolaborasi</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Kemandirian" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Kemandirian</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Kesehatan" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Kesehatan</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="dpl" value="Komunikasi" checked class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Komunikasi</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- TOMBOL UTAMA GENERATE -->
+                    <div class="pt-2">
+                        <button type="button" id="btn-generate-main" onclick="generateFullModul()" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Generate Modul Ajar SDN 02 Bumirejo</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: Pratinjau & Hasil Modul Ajar -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                <!-- Toolbar Aksi Dokumen -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                        <h3 class="font-bold text-sm text-slate-800">Pratinjau Dokumen Modul Ajar</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="copyModulText()" id="btn-copy" disabled class="disabled:opacity-40 disabled:cursor-not-allowed bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Salin Teks
+                        </button>
+                        <button type="button" onclick="downloadWordDoc()" id="btn-word" disabled class="disabled:opacity-40 disabled:cursor-not-allowed bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-word"></i> Unduh Word (.doc)
+                        </button>
+                        <button type="button" onclick="window.print()" id="btn-print" disabled class="disabled:opacity-40 disabled:cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-print"></i> Cetak / PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Konten Modul -->
+                <div id="print-area" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-10 min-h-[680px] relative">
+                    <!-- Placeholder Awal -->
+                    <div id="empty-state" class="h-full min-h-[560px] flex flex-col items-center justify-center text-center px-4">
+                        <div class="w-20 h-20 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mb-4 text-indigo-600">
+                            <i class="fa-solid fa-file-lines text-3xl"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-800 mb-1">Belum Ada Modul Ajar yang Dibuat</h4>
+                        <p class="text-xs text-slate-500 max-w-md leading-relaxed mb-5">
+                            Lengkapi formulir di sebelah kiri (pilih Fase A/B/C, Kelas 1–6 SD, Mata Pelajaran, dan Materi Pokok), lalu klik tombol <strong class="text-indigo-600">Generate Modul Ajar SDN 02 Bumirejo</strong> untuk menyusun modul ajar lengkap secara otomatis.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left max-w-lg w-full">
+                            <div class="bg-slate-50 border border-slate-200/70 p-3 rounded-xl">
+                                <div class="text-indigo-600 font-bold text-xs mb-0.5">1. Identitas Lengkap</div>
+                                <div class="text-[11px] text-slate-500">Otomatis terisi identitas SDN 02 Bumirejo & tanda tangan Kepsek.</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/70 p-3 rounded-xl">
+                                <div class="text-indigo-600 font-bold text-xs mb-0.5">2. Langkah Inti & LKPD</div>
+                                <div class="text-[11px] text-slate-500">Lengkap dengan kegiatan Pendahuluan, Inti, Penutup & LKPD SD.</div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/70 p-3 rounded-xl">
+                                <div class="text-indigo-600 font-bold text-xs mb-0.5">3. Siap Unduh Word</div>
+                                <div class="text-[11px] text-slate-500">Dapat diedit ulang dan diunduh langsung ke format Microsoft Word.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Overlay -->
+                    <div id="loading-state" class="hidden h-full min-h-[560px] flex flex-col items-center justify-center text-center px-4">
+                        <div class="w-14 h-14 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
+                        <h4 class="text-base font-bold text-slate-800 mb-1">Menyusun Modul Ajar SDN 02 Bumirejo...</h4>
+                        <p class="text-xs text-slate-500 max-w-sm">AI sedang merancang komponen identitas, kegiatan pembelajaran berdiferensiasi, asesmen, hingga LKPD siswa SD.</p>
+                    </div>
+
+                    <!-- Hasil Modul Ajar -->
+                    <div id="modul-output" class="hidden modul-document" contenteditable="true" title="Klik teks mana saja untuk mengedit langsung sebelum diunduh/dicetak"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-4 px-4 sm:px-8 mt-10 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <p>&copy; 2026 Sistem Generator Modul Ajar &mdash; karya <strong>SDN 02 Bumirejo</strong>. Seluruh hak cipta dilindungi.</p>
+            <span class="bg-indigo-600/30 border border-indigo-400/30 text-indigo-200 px-3 py-1 rounded-full text-[11px] font-medium">
+                <i class="fa-solid fa-school mr-1"></i> Kurikulum Merdeka Tingkat Sekolah Dasar (Fase A, B, C)
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI & INISIALISASI DATA SD
+        // =========================================================================
+        const STORAGE_KEY_AUTOSAVE = 'sdn02_bumirejo_autosave_v1';
+
+        const kelasByFase = {
+            "Fase A (Kelas 1 & 2 SD)": ["Kelas 1", "Kelas 2"],
+            "Fase B (Kelas 3 & 4 SD)": ["Kelas 3", "Kelas 4"],
+            "Fase C (Kelas 5 & 6 SD)": ["Kelas 5", "Kelas 6"]
+        };
+
+        window.onload = function() {
+            updateKelasOptions();
+            restoreAutoSave();
+            setupAutoSaveListeners();
+        };
+
+        // Toast Notification Helper (Menggantikan alert)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-slate-950 border-amber-600',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Update Tahun Ajaran di Header
+        function updateHeaderYear(val) {
+            document.getElementById('header-tahun-ajaran').textContent = `Tahun Ajaran: ${val || '2026/2027'}`;
+        }
+
+        // Update pilihan kelas sesuai Fase SD
+        function updateKelasOptions() {
+            const fase = document.getElementById('fase').value;
+            const kelasSelect = document.getElementById('kelas-select');
+            const options = kelasByFase[fase] || ["Kelas 4"];
+            const prevVal = kelasSelect.value;
+
+            kelasSelect.innerHTML = '';
+            options.forEach(k => {
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.textContent = k;
+                kelasSelect.appendChild(opt);
+            });
+
+            if (options.includes(prevVal)) {
+                kelasSelect.value = prevVal;
+            }
+            syncKelasSemester();
+        }
+
+        function syncKelasSemester() {
+            const kelas = document.getElementById('kelas-select').value;
+            const semester = document.getElementById('semester').value;
+            document.getElementById('kelas-semester').value = `${kelas} / ${semester}`;
+        }
+
+        function toggleCustomMapel() {
+            const val = document.getElementById('mapel-select').value;
+            const customInput = document.getElementById('mapel-custom');
+            if (val === 'Lainnya') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+        }
+
+        function getSelectedMapel() {
+            const val = document.getElementById('mapel-select').value;
+            if (val === 'Lainnya') {
+                return document.getElementById('mapel-custom').value.trim() || 'Mata Pelajaran SD';
+            }
+            return val;
+        }
+
+        function getSelectedDPL() {
+            const checked = document.querySelectorAll('input[name="dpl"]:checked');
+            return Array.from(checked).map(cb => cb.value);
+        }
+
+        // =========================================================================
+        // MANAJEMEN DATA FORMULIR & ARSIP LOKAL
+        // =========================================================================
+        function getFormData() {
+            return {
+                namaSekolah: document.getElementById('nama-sekolah').value,
+                namaKepsek: document.getElementById('nama-kepsek').value,
+                nipKepsek: document.getElementById('nip-kepsek').value,
+                namaGuru: document.getElementById('nama-guru').value,
+                nipGuru: document.getElementById('nip-guru').value,
+                tempatTanggal: document.getElementById('tempat-tanggal').value,
+                tahunAjaran: document.getElementById('tahun-ajaran').value,
+                semester: document.getElementById('semester').value,
+                kurikulum: document.getElementById('kurikulum').value,
+                jenjang: document.getElementById('jenjang').value,
+                fase: document.getElementById('fase').value,
+                mapelSelect: document.getElementById('mapel-select').value,
+                mapelCustom: document.getElementById('mapel-custom').value,
+                kelasSelect: document.getElementById('kelas-select').value,
+                materiPokok: document.getElementById('materi-pokok').value,
+                targetSiswa: document.getElementById('target-siswa').value,
+                cpText: document.getElementById('cp-text').value,
+                tpText: document.getElementById('tp-text').value,
+                jumlahPertemuan: document.getElementById('jumlah-pertemuan').value,
+                alokasiWaktu: document.getElementById('alokasi-waktu').value,
+                modelPembelajaran: document.getElementById('model-pembelajaran').value,
+                metodeText: document.getElementById('metode-text').value,
+                dpl: getSelectedDPL()
+            };
+        }
+
+        function applyFormData(data) {
+            if (!data) return;
+            document.getElementById('nama-sekolah').value = data.namaSekolah || 'SDN 02 Bumirejo';
+            document.getElementById('nama-kepsek').value = data.namaKepsek || '';
+            document.getElementById('nip-kepsek').value = data.nipKepsek || '';
+            document.getElementById('nama-guru').value = data.namaGuru || '';
+            document.getElementById('nip-guru').value = data.nipGuru || '';
+            document.getElementById('tempat-tanggal').value = data.tempatTanggal || 'Bumirejo, 14 Juli 2026';
+            document.getElementById('tahun-ajaran').value = data.tahunAjaran || '2026/2027';
+            updateHeaderYear(data.tahunAjaran || '2026/2027');
+            document.getElementById('semester').value = data.semester || 'Ganjil';
+            document.getElementById('kurikulum').value = data.kurikulum || 'Kurikulum Merdeka';
+            document.getElementById('fase').value = data.fase || 'Fase B (Kelas 3 & 4 SD)';
+            updateKelasOptions();
+            if (data.kelasSelect) document.getElementById('kelas-select').value = data.kelasSelect;
+            syncKelasSemester();
+
+            if (data.mapelSelect) {
+                document.getElementById('mapel-select').value = data.mapelSelect;
+                toggleCustomMapel();
+            }
+            document.getElementById('mapel-custom').value = data.mapelCustom || '';
+            document.getElementById('materi-pokok').value = data.materiPokok || '';
+            document.getElementById('target-siswa').value = data.targetSiswa || 'Peserta Didik Reguler (Tipikal)';
+            document.getElementById('cp-text').value = data.cpText || '';
+            document.getElementById('tp-text').value = data.tpText || '';
+            document.getElementById('jumlah-pertemuan').value = data.jumlahPertemuan || '2';
+            document.getElementById('alokasi-waktu').value = data.alokasiWaktu || '2 x 35 Menit (1 Pertemuan)';
+            document.getElementById('model-pembelajaran').value = data.modelPembelajaran || 'Problem-Based Learning (PBL)';
+            document.getElementById('metode-text').value = data.metodeText || '';
+
+            if (Array.isArray(data.dpl)) {
+                document.querySelectorAll('input[name="dpl"]').forEach(cb => {
+                    cb.checked = data.dpl.includes(cb.value);
+                });
+            }
+        }
+
+        function setupAutoSaveListeners() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(el => {
+                el.addEventListener('change', () => {
+                    localStorage.setItem(STORAGE_KEY_AUTOSAVE, JSON.stringify(getFormData()));
+                });
+                el.addEventListener('input', () => {
+                    localStorage.setItem(STORAGE_KEY_AUTOSAVE, JSON.stringify(getFormData()));
+                });
+            });
+        }
+
+        function restoreAutoSave() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_AUTOSAVE);
+                if (raw) {
+                    applyFormData(JSON.parse(raw));
+                }
+            } catch (e) {
+                // Abaikan jika JSON rusak
+            }
+        }
+
+        function resetFormToDefault() {
+            localStorage.removeItem(STORAGE_KEY_AUTOSAVE);
+            applyFormData({
+                namaSekolah: 'SDN 02 Bumirejo',
+                tempatTanggal: 'Bumirejo, 14 Juli 2026',
+                tahunAjaran: '2026/2027',
+                semester: 'Ganjil',
+                fase: 'Fase B (Kelas 3 & 4 SD)',
+                kelasSelect: 'Kelas 4',
+                jumlahPertemuan: '2',
+                alokasiWaktu: '2 x 35 Menit (1 Pertemuan)',
+                dpl: ['Keimanan & Ketakwaan YME', 'Kewargaan', 'Penalaran Kritis', 'Kreativitas', 'Kolaborasi', 'Kemandirian', 'Komunikasi']
+            });
+            showToast('Formulir berhasil dikembalikan ke pengaturan awal SDN 02 Bumirejo.', 'info');
+        }
+
+        // =========================================================================
+        // KONEKSI GEMINI API & GENERATE OTOMATIS
+        // =========================================================================
+        async function callGeminiAPI(promptText, systemInstruction) {
+            const apiKey = ""; // Runtime otomatis menyuntikkan API key bawaan
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                }
+            };
+
+            let lastError = null;
+            // Exponential backoff retry (1s, 2s, 4s)
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Respons AI kosong');
+                } catch (err) {
+                    lastError = err;
+                    if (attempt < 2) {
+                        await new Promise(res => setTimeout(res, 1000 * Math.pow(2, attempt)));
+                    }
+                }
+            }
+            throw lastError || new Error('Gagal terhubung ke layanan Gemini AI.');
+        }
+
+        // Generate Otomatis per Kolom (CP, TP, Metode)
+        async function autoGenerateField(fieldType) {
+            const materi = document.getElementById('materi-pokok').value.trim();
+            if (!materi) {
+                showToast('Isi "Materi Pokok / Judul Modul" terlebih dahulu agar AI dapat menyusun teks yang relevan.', 'warning');
+                document.getElementById('materi-pokok').focus();
+                return;
+            }
+
+            const fase = document.getElementById('fase').value;
+            const kelas = document.getElementById('kelas-select').value;
+            const mapel = getSelectedMapel();
+            const model = document.getElementById('model-pembelajaran').value;
+
+            const btnMap = {
+                cp: { btn: document.getElementById('btn-gen-cp'), target: document.getElementById('cp-text') },
+                tp: { btn: document.getElementById('btn-gen-tp'), target: document.getElementById('tp-text') },
+                metode: { btn: document.getElementById('btn-gen-metode'), target: document.getElementById('metode-text') }
+            };
+
+            const { btn, target } = btnMap[fieldType];
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyusun...`;
+
+            let prompt = '';
+            if (fieldType === 'cp') {
+                prompt = `Tuliskan rumusan Capaian Pembelajaran (CP) resmi Kurikulum Merdeka tingkat Sekolah Dasar (SD) untuk:\n- Fase: ${fase}\n- Kelas: ${kelas}\n- Mata Pelajaran: ${mapel}\n- Materi Pokok: ${materi}\nBerikan teks CP dalam bentuk paragraf padat dan jelas tanpa pembuka/penutup basa-basi.`;
+            } else if (fieldType === 'tp') {
+                const cpVal = document.getElementById('cp-text').value.trim();
+                prompt = `Rumuskan 3 sampai 4 poin Tujuan Pembelajaran (TP) yang terukur (menggunakan kata kerja operasional ramah anak SD dan unsur ABCD) untuk:\n- Jenjang: SD (${fase}, ${kelas})\n- Mata Pelajaran: ${mapel}\n- Materi Pokok: ${materi}\n${cpVal ? `- Mengacu pada CP: ${cpVal}` : ''}\nTuliskan dalam bentuk daftar bernomor (1, 2, 3...) langsung tanpa kata pengantar.`;
+            } else if (fieldType === 'metode') {
+                prompt = `Rekomendasikan kombinasi metode pembelajaran yang aktif, menyenangkan, dan sesuai karakteristik siswa Sekolah Dasar (${kelas}, ${fase}) untuk Mata Pelajaran ${mapel} materi "${materi}" dengan model ${model}. Tuliskan ringkas dalam 1-2 kalimat langsung tanpa pembuka.`;
+            }
+
+            try {
+                const sysPrompt = "Anda adalah pakar kurikulum Sekolah Dasar (SD) di Indonesia yang ahli menyusun perangkat ajar Kurikulum Merdeka untuk guru SDN 02 Bumirejo.";
+                const resultText = await callGeminiAPI(prompt, sysPrompt);
+                target.value = resultText.replace(/\*\*/g, '').trim();
+                localStorage.setItem(STORAGE_KEY_AUTOSAVE, JSON.stringify(getFormData()));
+                showToast(`Berhasil menyusun ${fieldType.toUpperCase()} otomatis!`, 'success');
+            } catch (error) {
+                showToast('Gagal menghubungi AI. Silakan coba lagi atau isi secara manual.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        // Generate Modul Ajar Lengkap
+        async function generateFullModul() {
+            const data = getFormData();
+            const mapel = getSelectedMapel();
+
+            if (!data.materiPokok.trim()) {
+                showToast('Mohon isi Materi Pokok / Judul Modul terlebih dahulu!', 'warning');
+                document.getElementById('materi-pokok').focus();
+                return;
+            }
+
+            const btnMain = document.getElementById('btn-generate-main');
+            const emptyState = document.getElementById('empty-state');
+            const loadingState = document.getElementById('loading-state');
+            const modulOutput = document.getElementById('modul-output');
+
+            btnMain.disabled = true;
+            btnMain.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Sedang Menyusun Modul Ajar...</span>`;
+            emptyState.classList.add('hidden');
+            modulOutput.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+
+            // Scroll ke area pratinjau pada layar mobile
+            if (window.innerWidth < 1024) {
+                document.getElementById('print-area').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            const prompt = `
+Buatkan MODUL AJAR KURIKULUM MERDEKA LENGKAP khusus untuk tingkat Sekolah Dasar (SD) dengan data berikut:
+- Nama Sekolah: ${data.namaSekolah || 'SDN 02 Bumirejo'}
+- Mata Pelajaran: ${mapel}
+- Fase / Kelas / Semester: ${data.fase} / ${data.kelasSelect} / Semester ${data.semester}
+- Tahun Ajaran: ${data.tahunAjaran}
+- Materi Pokok: ${data.materiPokok}
+- Alokasi Waktu: ${data.jumlahPertemuan} Pertemuan (${data.alokasiWaktu})
+- Target Peserta Didik: ${data.targetSiswa}
+- Model Pembelajaran: ${data.modelPembelajaran}
+- Metode Pembelajaran: ${data.metodeText || 'Ceramah interaktif, tanya jawab, diskusi kelompok, demonstrasi, penugasan'}
+- Dimensi Profil Lulusan (DPL): ${data.dpl.join(', ')}
+- Capaian Pembelajaran (CP): ${data.cpText || 'Sesuaikan otomatis dengan CP resmi SD Fase ini untuk materi tersebut'}
+- Tujuan Pembelajaran (TP): ${data.tpText || 'Rumuskan otomatis 3-4 tujuan pembelajaran yang konkret untuk siswa SD'}
+
+INSTRUKSI FORMAT OUTPUT:
+1. Keluarkan HANYA kode HTML bersih (tanpa tag <html>, <head>, <body>, dan TANPA blok markdown \`\`\`html).
+2. Gunakan struktur bagian berikut secara lengkap dan sistematis:
+   - Judul Utama di tengah atas: MODUL AJAR KURIKULUM MERDEKA - ${data.namaSekolah.toUpperCase()}
+   - Bagian I. INFORMASI UMUM (Tabel Identitas Modul, Kompetensi Awal, Dimensi Profil Lulusan, Sarana & Prasarana ramah SD, Target Peserta Didik, Model & Metode Pembelajaran).
+   - Bagian II. KOMPONEN INTI (Capaian Pembelajaran, Tujuan Pembelajaran, Pemahaman Bermakna, Pertanyaan Pemantik yang menarik rasa ingin tahu anak SD, Persiapan Pembelajaran).
+   - Bagian III. KEGIATAN PEMBELAJARAN (Rincian langkah per pertemuan sebanyak ${data.jumlahPertemuan} pertemuan dalam bentuk tabel rapi meliputi: Pendahuluan / Apersepsi & Ice Breaking SD, Kegiatan Inti sesuai sintaks ${data.modelPembelajaran} & prinsip berdiferensiasi, dan Penutup / Refleksi).
+   - Bagian IV. ASESMEN / PENILAIAN (Asesmen Diagnostik, Asesmen Formatif sikap & keterampilan, Asesmen Sumatif beserta 5 contoh soal evaluasi SD + kunci jawaban dan rubrik penilaian sederhana).
+   - Bagian V. PENGAYAAN DAN REMEDIAL.
+   - Bagian VI. LAMPIRAN: LEMBAR KERJA PESERTA DIDIK (LKPD) siap pakai untuk siswa ${data.kelasSelect} SD (berisi Judul LKPD, Petunjuk Pengerjaan, dan Aktivitas/Pertanyaan yang sesuai usia anak SD) serta Bahan Bacaan Singkat Guru & Peserta Didik.
+3. JANGAN sertakan blok tanda tangan di dalam respons AI karena sistem akan menambahkan tabel pengesahan Kepala Sekolah SDN 02 Bumirejo dan Guru Penyusun secara otomatis di bagian paling bawah.
+4. Gunakan bahasa Indonesia yang baku, edukatif, operasional, dan sangat sesuai dengan psikologi perkembangan peserta didik Sekolah Dasar (SD).
+`;
+
+            const systemInstruction = "Anda adalah Guru Penggerak dan Pakar Kurikulum Merdeka tingkat Sekolah Dasar (SD) di SDN 02 Bumirejo. Anda selalu menghasilkan perangkat ajar berstruktur HTML murni yang sangat rapi, detail, siap cetak, dan langsung dapat digunakan mengajar di kelas SD.";
+
+            try {
+                let htmlContent = await callGeminiAPI(prompt, systemInstruction);
+                // Bersihkan jika AI membungkus dengan ```html
+                htmlContent = htmlContent.replace(/^```html\s*/i, '').replace(/```\s*$/i, '').trim();
+
+                // Tambahkan blok tanda tangan resmi SDN 02 Bumirejo
+                const signatureHTML = `
+                <div style="margin-top: 28px; page-break-inside: avoid;">
+                    <table style="width: 100%; border: none !important; margin-top: 10px;">
+                        <tr style="border: none !important;">
+                            <td style="border: none !important; width: 50%; text-align: center; vertical-align: top; padding: 8px;">
+                                Mengetahui,<br>
+                                Kepala ${data.namaSekolah || 'SDN 02 Bumirejo'}<br><br><br><br>
+                                <strong><u>${data.namaKepsek || '....................................................'}</u></strong><br>
+                                NIP. ${data.nipKepsek || '........................................'}
+                            </td>
+                            <td style="border: none !important; width: 50%; text-align: center; vertical-align: top; padding: 8px;">
+                                ${data.tempatTanggal || 'Bumirejo, .................... 2026'}<br>
+                                Guru Kelas / Mata Pelajaran<br><br><br><br>
+                                <strong><u>${data.namaGuru || '....................................................'}</u></strong><br>
+                                NIP. ${data.nipGuru || '........................................'}
+                            </td>
+                        </tr>
+                    </table>
+                </div>`;
+
+                modulOutput.innerHTML = htmlContent + signatureHTML;
+                loadingState.classList.add('hidden');
+                modulOutput.classList.remove('hidden');
+
+                // Aktifkan tombol aksi
+                document.getElementById('btn-copy').disabled = false;
+                document.getElementById('btn-word').disabled = false;
+                document.getElementById('btn-print').disabled = false;
+
+                showToast('Modul Ajar SDN 02 Bumirejo berhasil dibuat! Anda dapat mengedit teks langsung pada pratinjau.', 'success');
+            } catch (error) {
+                loadingState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                showToast('Terjadi kesalahan saat menyusun modul ajar. Periksa koneksi internet dan coba kembali.', 'error');
+            } finally {
+                btnMain.disabled = false;
+                btnMain.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>Generate Modul Ajar SDN 02 Bumirejo</span>`;
+            }
+        }
+
+        // =========================================================================
+        // EKSPOR & SALIN DOKUMEN (WORD .DOC & CLIPBOARD)
+        // =========================================================================
+        function copyModulText() {
+            const output = document.getElementById('modul-output');
+            if (!output || output.classList.contains('hidden')) return;
+
+            const range = document.createRange();
+            range.selectNode(output);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            try {
+                document.execCommand('copy');
+                showToast('Seluruh isi Modul Ajar berhasil disalin ke clipboard!', 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        function downloadWordDoc() {
+            const output = document.getElementById('modul-output');
+            if (!output || output.classList.contains('hidden')) return;
+
+            const kelas = document.getElementById('kelas-select').value.replace(/\s+/g, '_');
+            const mapel = getSelectedMapel().replace(/[^a-zA-Z0-9]/g, '_');
+            const filename = `Modul_Ajar_SDN02Bumirejo_${kelas}_${mapel}.doc`;
+
+            const header = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Modul Ajar SDN 02 Bumirejo</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 12pt; }
+                        th, td { border: 1px solid #000000; padding: 5pt 8pt; vertical-align: top; }
+                        th { background-color: #e8eef5; font-weight: bold; }
+                        h1, h2, h3 { color: #000000; }
+                        h2 { background-color: #eef2ff; padding: 4pt 8pt; border-left: 4px solid #3730a3; font-size: 13pt; }
+                    </style>
+                </head>
+                <body>
+            `;
+            const footer = `</body></html>`;
+            const sourceHTML = header + output.innerHTML + footer;
+
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`File "${filename}" berhasil diunduh!`, 'success');
+        }
+    </script>
+</body>
+</html>
+
